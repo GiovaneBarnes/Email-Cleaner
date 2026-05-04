@@ -19,6 +19,17 @@ from .classifiers.engine import (
 )
 from .providers.base import EmailProvider, MockEmailProvider
 
+# Optional providers (may not be installed)
+try:
+    from .providers.gmail import GmailProvider
+except ImportError:
+    GmailProvider = None
+
+try:
+    from .providers.outlook import OutlookProvider
+except ImportError:
+    OutlookProvider = None
+
 __version__ = "0.1.0"
 __all__ = [
     "Email",
@@ -36,4 +47,6 @@ __all__ = [
     "ProtectionListChecker",
     "EmailProvider",
     "MockEmailProvider",
+    "GmailProvider",
+    "OutlookProvider",
 ]
