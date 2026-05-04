@@ -1,0 +1,79 @@
+{
+  "rules": [
+    {
+      "name": "Social Media Notifications",
+      "description": "Delete old notifications from social media platforms",
+      "conditions": {
+        "sender_domain": ["facebookmail.com", "instagram.com", "twitter.com", "notify.twitter.com"],
+        "age_days_min": 90
+      },
+      "action": "DELETE",
+      "confidence": 0.95
+    },
+    {
+      "name": "Marketing Emails",
+      "description": "Delete marketing/newsletter emails",
+      "conditions": {
+        "sender_pattern": ["noreply@*", "newsletter@*", "marketing@*"],
+        "age_days_min": 30
+      },
+      "action": "DELETE",
+      "confidence": 0.85
+    },
+    {
+      "name": "Subscription Digests",
+      "description": "Delete weekly/daily digest emails",
+      "conditions": {
+        "subject_keywords": ["weekly digest", "daily digest", "monthly summary", "weekly roundup"],
+        "age_days_min": 7
+      },
+      "action": "DELETE",
+      "confidence": 0.90
+    },
+    {
+      "name": "Promotions",
+      "description": "Delete promotional emails",
+      "conditions": {
+        "subject_keywords": ["promotion", "sale", "discount", "special offer", "limited time"],
+        "age_days_min": 14
+      },
+      "action": "DELETE",
+      "confidence": 0.85
+    },
+    {
+      "name": "Event Notifications",
+      "description": "Delete event notifications and calendar invites (old)",
+      "conditions": {
+        "subject_keywords": ["event invitation", "event alert", "upcoming event"],
+        "age_days_min": 60
+      },
+      "action": "DELETE",
+      "confidence": 0.80
+    }
+  ],
+  "protected_domains": [
+    "bank",
+    "paypal",
+    "amazon",
+    "apple",
+    "google",
+    "microsoft",
+    "irs",
+    "tax",
+    "legal",
+    "hr",
+    "employer"
+  ],
+  "protected_keywords": [
+    "receipt",
+    "invoice",
+    "bill",
+    "tax",
+    "refund",
+    "confirmation",
+    "security",
+    "password",
+    "verification",
+    "important"
+  ]
+}
